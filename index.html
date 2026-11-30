@@ -20,10 +20,6 @@
     --green-dim: rgba(61,214,140,0.1);
     --orange: #f5a623;
     --orange-dim: rgba(245,166,35,0.1);
-    --red: #f55b5b;
-    --purple: #a78bfa;
-    --purple-dim: rgba(167,139,250,0.12);
-    --tag-bg: #252836;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -36,43 +32,20 @@
     padding: 2rem;
   }
 
-  .container {
-    max-width: 720px;
-    margin: 0 auto;
-  }
+  .container { max-width: 720px; margin: 0 auto; }
 
-  header {
-    margin-bottom: 2.5rem;
-  }
-
-  header h1 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.25rem;
-  }
-
-  header p {
-    color: var(--text-muted);
-    font-size: 0.875rem;
-  }
+  header { margin-bottom: 2.5rem; }
+  header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
+  header p { color: var(--text-muted); font-size: 0.875rem; }
 
   .form-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 1rem;
     margin-bottom: 2rem;
   }
 
-  .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-  }
-
-  .form-group.full-width {
-    grid-column: 1 / -1;
-  }
+  .form-group { display: flex; flex-direction: column; gap: 0.375rem; }
 
   label {
     font-size: 0.75rem;
@@ -101,18 +74,13 @@
   select:hover { border-color: var(--border-focus); }
   select:focus { outline: none; border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--accent-dim); }
 
-  .results-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
+  .results-wrapper { display: flex; flex-direction: column; gap: 1rem; }
 
   .results {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
-    transition: opacity 0.2s;
   }
 
   .results-header {
@@ -121,12 +89,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
   }
 
-  .results-header h2 {
-    font-size: 0.9375rem;
-    font-weight: 600;
-  }
+  .results-header h2 { font-size: 0.9375rem; font-weight: 600; }
 
   .results-count {
     font-family: 'JetBrains Mono', monospace;
@@ -136,16 +102,10 @@
     padding: 0.25rem 0.625rem;
     border-radius: 100px;
     font-weight: 500;
+    white-space: nowrap;
   }
 
-  .results-count.labs {
-    color: var(--purple);
-    background: var(--purple-dim);
-  }
-
-  .results-body {
-    padding: 0.5rem 0;
-  }
+  .results-body { padding: 0.5rem 0; }
 
   .pg-row {
     display: grid;
@@ -165,10 +125,7 @@
     color: var(--accent);
   }
 
-  .pg-name {
-    font-size: 0.875rem;
-    color: var(--text);
-  }
+  .pg-name { font-size: 0.875rem; color: var(--text); }
 
   .pg-tag {
     font-size: 0.6875rem;
@@ -182,7 +139,7 @@
 
   .tag-required { color: var(--green); background: var(--green-dim); }
   .tag-state { color: var(--orange); background: var(--orange-dim); }
-  .tag-conditional { color: var(--accent); background: var(--accent-dim); }
+  .tag-selection { color: var(--accent); background: var(--accent-dim); }
 
   .empty-state {
     padding: 3rem 1.25rem;
@@ -223,12 +180,7 @@
   .copy-btn:hover { opacity: 0.85; }
   .copy-btn:active { transform: scale(0.99); }
 
-  .copy-btn.labs-btn {
-    background: var(--purple);
-  }
-
   .note {
-    margin-top: 0.5rem;
     padding: 0.875rem 1rem;
     background: var(--orange-dim);
     border: 1px solid rgba(245,166,35,0.2);
@@ -238,13 +190,7 @@
     line-height: 1.5;
   }
 
-  .zillow-note {
-    background: var(--accent-dim);
-    border-color: rgba(91,138,245,0.2);
-    color: var(--accent);
-  }
-
-  @media (max-width: 540px) {
+  @media (max-width: 640px) {
     body { padding: 1rem; }
     .form-grid { grid-template-columns: 1fr; }
     .pg-row { grid-template-columns: 48px 1fr; }
@@ -257,7 +203,7 @@
 <div class="container">
   <header>
     <h1>Property Group Lookup</h1>
-    <p>Select property details to get the correct AppFolio property groups.</p>
+    <p>Select property details to get the AppFolio property groups for a new tenant (LABS) property.</p>
   </header>
 
   <div class="form-grid">
@@ -267,7 +213,6 @@
         <option value="">Select...</option>
         <option value="diy">DIY</option>
         <option value="ptp">PTP</option>
-        <option value="lotp">LOTP</option>
       </select>
     </div>
 
@@ -278,8 +223,8 @@
       </select>
     </div>
 
-    <div class="form-group" id="payment-group">
-      <label for="payment">Owner Payment Date</label>
+    <div class="form-group">
+      <label for="payment">Payment Date</label>
       <select id="payment">
         <option value="">Select...</option>
         <option value="1st">1st of the month</option>
@@ -289,29 +234,14 @@
     </div>
   </div>
 
-  <div class="results-wrapper" id="results-wrapper">
-    <div class="results" id="results-empty">
-      <div class="results-header">
-        <h2>Property Groups</h2>
-        <span class="results-count">0</span>
-      </div>
-      <div class="results-body">
-        <div class="empty-state">Select all fields above to see required property groups.</div>
-      </div>
-    </div>
-  </div>
+  <div class="results-wrapper" id="results-wrapper"></div>
 </div>
 
 <script>
-const BROKERAGE_STATES = ['AZ','CA','CO','FL','GA','NC','TX','UT'];
-const ZILLOW_STATES = ['AZ','CO','GA','NC'];
+// Source: Guru card "Property Group Configurations for Blake - New Tenant Properties"
+// (Accounting > Property Configurations). Update this file when that card changes.
 
-const ALL_STATES = [
-  'AL','AK','AZ','AR','CA','CO','CT','DC','DE','FL','GA','HI','ID','IL','IN',
-  'IA','KS','KY','LA','MA','MD','ME','MI','MN','MS','MO','MT','NE','NV','NH',
-  'NJ','NM','NY','NC','ND','OH','OK','OR','PA','RI','SC','SD','TN','TX','UT',
-  'VT','VA','WA','WV','WI','WY'
-];
+const BROKERAGE_STATES = ['AZ','CA','CO','FL','GA','NC','TX'];
 
 const STATE_NAMES = {
   AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',
@@ -325,29 +255,45 @@ const STATE_NAMES = {
   WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'
 };
 
-const OWNER_BANK = {
-  AZ: [{n:190, name:'190 - Bank Acct - AZ Owner Rent Trust'},{n:196, name:'196 - Bank Acct - AZ Security Deposit Trust'}],
-  CA: [{n:235, name:'235 - Bank Acct - CA Owner Rent Trust'},{n:236, name:'236 - Bank Acct - CA Security Deposit Trust'}],
-  CO: [{n:189, name:'189 - Bank Acct - CO Owner Rent Trust'},{n:197, name:'197 - Bank Acct - CO Security Deposit Trust'}],
-  FL: [{n:191, name:'191 - Bank Acct - FL Owner Rent Trust'},{n:198, name:'198 - Bank Acct - FL Security Deposit Trust'}],
-  GA: [{n:192, name:'192 - Bank Acct - GA Owner Rent Trust'},{n:199, name:'199 - Bank Acct - GA Security Deposit Trust'}],
-  NC: [{n:193, name:'193 - Bank Acct - NC Owner Rent Trust'},{n:200, name:'200 - Bank Acct - NC Security Deposit Trust'}],
-  TX: [{n:195, name:'195 - Bank Acct - TX Owner Rent Trust'},{n:202, name:'202 - Bank Acct - TX Security Deposit Trust'}],
-  UT: [{n:296, name:'296 - Bank Acct - UT Owner Rent Trust'},{n:297, name:'297 - Bank Acct - UT Security Deposit Trust'}],
+// Every property gets these
+const ALL_GROUPS = {
+  brokerage: [
+    {n:46,  name:'46 - Nomad Labs - Tenants (All)'},
+    {n:257, name:'257 - Nomad Labs - Tenants (Brokerage State Markets)'},
+  ],
+  nonBrokerage: [
+    {n:46,  name:'46 - Nomad Labs - Tenants (All)'},
+    {n:258, name:'258 - Nomad Labs - Tenants (Non-Brokerage State Markets)'},
+    {n:254, name:'254 - Bank Acct - Clearing Account'},
+  ],
 };
 
-const TENANT_SEC_DEP = {
-  AZ: {n:196, name:'196 - Bank Acct - AZ Security Deposit Trust'},
-  CA: {n:236, name:'236 - Bank Acct - CA Security Deposit Trust'},
-  CO: {n:197, name:'197 - Bank Acct - CO Security Deposit Trust'},
-  FL: {n:198, name:'198 - Bank Acct - FL Security Deposit Trust'},
-  GA: {n:199, name:'199 - Bank Acct - GA Security Deposit Trust'},
-  NC: {n:200, name:'200 - Bank Acct - NC Security Deposit Trust'},
-  TX: {n:202, name:'202 - Bank Acct - TX Security Deposit Trust'},
-  UT: {n:297, name:'297 - Bank Acct - UT Security Deposit Trust'},
+// One of these, by product
+const PRODUCT_GROUP = {
+  diy: {n:166, name:'166 - Nomad Labs - Tenants (GR + Leasing) [DIY MARKETING]'},
+  ptp: {n:168, name:'168 - Nomad Labs - Tenants (Showdigs)'},
 };
 
-const TENANT_APP_FEE = {
+// One of these, by payment date
+const PAYMENT_GROUP = {
+  '1st':  {n:290, name:'290 - Payments on the 1st - Tenant Property'},
+  '5th':  {n:291, name:'291 - Payments on the 5th - Tenant Property'},
+  '25th': {n:292, name:'292 - Payments on the 25th - Tenant Property'},
+};
+
+// Brokerage states: owner rent trust + security deposit trust
+const BROKERAGE_BANK = {
+  AZ: [{n:190, name:'190 - Bank Acct - AZ Owner Rent Trust'},            {n:196, name:'196 - Bank Acct - AZ Security Deposit Trust'}],
+  CA: [{n:235, name:'235 - Bank Acct - CA California Owner Rent Trust'}, {n:236, name:'236 - Bank Acct - CA Security Deposit Trust'}],
+  CO: [{n:189, name:'189 - Bank Acct - CO Owner Rent Trust'},            {n:197, name:'197 - Bank Acct - CO Security Deposit Trust'}],
+  FL: [{n:191, name:'191 - Bank Acct - FL Owner Rent Trust'},            {n:198, name:'198 - Bank Acct - FL Security Deposit Trust'}],
+  GA: [{n:192, name:'192 - Bank Acct - GA Owner Rent Trust'},            {n:199, name:'199 - Bank Acct - GA Security Deposit Trust'}],
+  NC: [{n:193, name:'193 - Bank Acct - NC Owner Rent Trust'},            {n:200, name:'200 - Bank Acct - NC Security Deposit Trust'}],
+  TX: [{n:195, name:'195 - Bank Acct - TX Owner Rent Trust'},            {n:202, name:'202 - Bank Acct - TX Security Deposit Trust'}],
+};
+
+// Non-brokerage states with their own application-fee group
+const APP_FEE_GROUP = {
   MA: {n:265, name:'265 - Application Fees for Massachusetts'},
   NY: {n:266, name:'266 - Application Fees for New York'},
   OR: {n:267, name:'267 - Application Fees for Oregon'},
@@ -358,310 +304,81 @@ const TENANT_APP_FEE = {
 const productEl = document.getElementById('product');
 const stateEl = document.getElementById('state');
 const paymentEl = document.getElementById('payment');
-const paymentGroup = document.getElementById('payment-group');
 const wrapper = document.getElementById('results-wrapper');
+let currentRows = [];
 
-function populateStates() {
-  const product = productEl.value;
-  stateEl.innerHTML = '<option value="">Select...</option>';
+Object.keys(STATE_NAMES).sort().forEach(s => {
+  const opt = document.createElement('option');
+  opt.value = s;
+  opt.textContent = `${s} — ${STATE_NAMES[s]}`;
+  stateEl.appendChild(opt);
+});
 
-  const states = product === 'lotp' ? ZILLOW_STATES : ALL_STATES;
-  states.forEach(s => {
-    const opt = document.createElement('option');
-    opt.value = s;
-    opt.textContent = `${s} — ${STATE_NAMES[s]}`;
-    stateEl.appendChild(opt);
-  });
-}
-
-function updateVisibility() {
-  const product = productEl.value;
-  const state = stateEl.value;
+function buildSections(product, state, payment) {
   const isBrokerage = BROKERAGE_STATES.includes(state);
-
-  // Payment date only shows for DIY/PTP in brokerage states
-  if (product === 'lotp' || !state || !isBrokerage) {
-    paymentGroup.style.display = 'none';
-    paymentEl.value = '';
-  } else {
-    paymentGroup.style.display = '';
-  }
-}
-
-function compute() {
-  const product = productEl.value;
-  const state = stateEl.value;
-  const payment = paymentEl.value;
-
-  if (!product || !state) {
-    showEmpty();
-    return;
-  }
-
-  if (product === 'lotp') {
-    return computeZillow(state);
-  }
-
-  // DIY / PTP — need state selected; payment required only for brokerage
-  const isBrokerage = BROKERAGE_STATES.includes(state);
-  if (isBrokerage && !payment) {
-    showEmpty();
-    return;
-  }
-
-  const ownerSections = computeOwner(state, isBrokerage, product, payment);
-  const tenantSections = computeTenant(state, isBrokerage, product, payment);
-
-  renderDual(ownerSections, tenantSections);
-}
-
-function showEmpty() {
-  wrapper.innerHTML = `
-    <div class="results" id="results-empty">
-      <div class="results-header">
-        <h2>Property Groups</h2>
-        <span class="results-count">0</span>
-      </div>
-      <div class="results-body">
-        <div class="empty-state">Select all fields above to see required property groups.</div>
-      </div>
-    </div>`;
-}
-
-function computeOwner(state, isBrokerage, product, payment) {
-  const sections = [];
-
-  const universal = [
-    {n:45, name:'45 - Nomad Labs - Owners (All)', tag:'required'}
+  const sections = [
+    {label: 'All of these', tag: 'required', rows: isBrokerage ? ALL_GROUPS.brokerage : ALL_GROUPS.nonBrokerage},
+    {label: 'Product', tag: 'selection', rows: [PRODUCT_GROUP[product]]},
+    {label: 'Payment date', tag: 'selection', rows: [PAYMENT_GROUP[payment]]},
   ];
   if (isBrokerage) {
-    universal.push({n:255, name:'255 - Nomad Labs - Owners (Brokerage State Markets)', tag:'required'});
-  } else {
-    universal.push({n:256, name:'256 - Nomad Labs - Owners (Non-Brokerage State Markets)', tag:'required'});
-    universal.push({n:254, name:'254 - Bank Acct - Clearing Account', tag:'required'});
+    sections.push({label: `${STATE_NAMES[state]} bank accounts`, tag: 'state', rows: BROKERAGE_BANK[state]});
+  } else if (APP_FEE_GROUP[state]) {
+    sections.push({label: `${STATE_NAMES[state]} application fees`, tag: 'state', rows: [APP_FEE_GROUP[state]]});
   }
-  sections.push({label:'Universal', rows: universal});
-
-  const prod = [];
-  if (product === 'diy') {
-    prod.push({n:165, name:'165 - Nomad Labs - Owners (GR + Leasing) [DIY MARKETING]', tag:'conditional'});
-  } else {
-    prod.push({n:167, name:'167 - Nomad Labs - Owners (GR + Leasing + Marketing)', tag:'conditional'});
-  }
-  sections.push({label:'Product', rows: prod});
-
-  if (isBrokerage) {
-    const pay = [];
-    if (payment === '1st') pay.push({n:293, name:'293 - Owner Payments on the 1st - Owner Property', tag:'conditional'});
-    if (payment === '5th') pay.push({n:294, name:'294 - Owner Payments on the 5th - Owner Property', tag:'conditional'});
-    if (payment === '25th') pay.push({n:295, name:'295 - Owner Payments on the 25th - Owner Property', tag:'conditional'});
-    sections.push({label:'Payment Date', rows: pay});
-  }
-
-  if (isBrokerage && OWNER_BANK[state]) {
-    const bank = OWNER_BANK[state].map(b => ({...b, tag:'state'}));
-    sections.push({label: `${state} Bank Accounts`, rows: bank});
-  }
-
-  return sections;
+  return {isBrokerage, sections};
 }
 
-function computeTenant(state, isBrokerage, product, payment) {
-  const sections = [];
+function render() {
+  const product = productEl.value, state = stateEl.value, payment = paymentEl.value;
 
-  const universal = [
-    {n:46, name:'46 - Nomad Labs - Tenants (All)', tag:'required'}
-  ];
-  if (isBrokerage) {
-    universal.push({n:257, name:'257 - Nomad Labs - Tenants (Brokerage State Markets)', tag:'required'});
-    universal.push({n:203, name:'203 - Bank Acct - Tenant Rent', tag:'required'});
-  } else {
-    universal.push({n:258, name:'258 - Nomad Labs - Tenants (Non-Brokerage State Markets)', tag:'required'});
-    universal.push({n:254, name:'254 - Bank Acct - Clearing Account', tag:'required'});
-  }
-  sections.push({label:'Universal', rows: universal});
-
-  const prod = [];
-  if (product === 'diy') {
-    prod.push({n:166, name:'166 - Nomad Labs - Tenants (GR + Leasing) [DIY MARKETING]', tag:'conditional'});
-  } else {
-    prod.push({n:168, name:'168 - Nomad Labs - Tenants (GR + Leasing + Marketing)', tag:'conditional'});
-  }
-  sections.push({label:'Product', rows: prod});
-
-  if (isBrokerage) {
-    const pay = [];
-    if (payment === '1st') pay.push({n:290, name:'290 - Payments on the 1st - Tenant Property', tag:'conditional'});
-    if (payment === '5th') pay.push({n:291, name:'291 - Payments on the 5th - Tenant Property', tag:'conditional'});
-    if (payment === '25th') pay.push({n:292, name:'292 - Payments on the 25th - Tenant Property', tag:'conditional'});
-    sections.push({label:'Payment Date', rows: pay});
-  }
-
-  if (isBrokerage && TENANT_SEC_DEP[state]) {
-    const sd = TENANT_SEC_DEP[state];
-    sections.push({label: `${state} Bank Account`, rows: [{...sd, tag:'state'}]});
-  }
-
-  if (!isBrokerage && TENANT_APP_FEE[state]) {
-    const af = TENANT_APP_FEE[state];
-    sections.push({label: `${state} Application Fees`, rows: [{...af, tag:'state'}]});
-  }
-
-  return sections;
-}
-
-function computeZillow(state) {
-  if (!ZILLOW_STATES.includes(state)) {
+  if (!product || !state || !payment) {
     wrapper.innerHTML = `
       <div class="results">
-        <div class="results-header">
-          <h2>Property Groups</h2>
-          <span class="results-count">0</span>
-        </div>
-        <div class="results-body">
-          <div class="empty-state">LOTP (Zillow) is only available in AZ, CO, GA, NC.</div>
-        </div>
+        <div class="results-header"><h2>Property Groups</h2><span class="results-count">0</span></div>
+        <div class="results-body"><div class="empty-state">Select all three fields above to see the property groups.</div></div>
       </div>`;
     return;
   }
 
-  const pgs = [
-    {n:281, name:'281 - Nomad Labs - Tenants (Zillow FSTP)', tag:'required'},
-    {n:168, name:'168 - Nomad Labs - Tenants (Showdigs)', tag:'required'},
-  ];
-  currentZillowRows = pgs;
+  const {isBrokerage, sections} = buildSections(product, state, payment);
+  currentRows = sections.flatMap(s => s.rows);
+  const market = isBrokerage ? 'Brokerage market' : 'Non-brokerage market';
 
-  let html = `
+  const TAGS = {required: 'Required', selection: 'Selection', state: 'State'};
+  const body = sections.map(sec =>
+    `<div class="section-label">${sec.label}</div>` +
+    sec.rows.map(r => `<div class="pg-row">
+        <span class="pg-num">${r.n}</span>
+        <span class="pg-name">${r.name}</span>
+        <span class="pg-tag tag-${sec.tag}">${TAGS[sec.tag]}</span>
+      </div>`).join('')
+  ).join('');
+
+  wrapper.innerHTML = `
     <div class="results">
       <div class="results-header">
-        <h2>Zillow Property Groups</h2>
-        <span class="results-count">${pgs.length}</span>
+        <h2>Tenant Property Groups · ${market}</h2>
+        <span class="results-count">${currentRows.length} groups</span>
       </div>
-      <div class="results-body">
-        ${renderRows([{label:'Zillow', rows: pgs}])}
-      </div>
+      <div class="results-body">${body}</div>
     </div>
-    <button class="copy-btn" onclick="copyZillow(this)">Copy PG Numbers to Clipboard</button>
-    <div class="note zillow-note">
-      <strong>Note:</strong> LOTP / Zillow tenant properties only need these 2 property groups.
-    </div>`;
-
-  wrapper.innerHTML = html;
-}
-
-// Store current PG data for copy functions
-let currentOwnerRows = [];
-let currentTenantRows = [];
-let currentZillowRows = [];
-
-function formatSection(label, rows) {
-  return label + ':\n' + rows.map(r => r.name).join('\n');
-}
-
-function renderDual(ownerSections, tenantSections) {
-  currentOwnerRows = ownerSections.flatMap(s => s.rows);
-  currentTenantRows = tenantSections.flatMap(s => s.rows);
-
-  let html = '';
-
-  // Non-LABS (Owner) card
-  html += `
-    <div class="results">
-      <div class="results-header">
-        <h2>Non-LABS (Owner Property)</h2>
-        <span class="results-count">${currentOwnerRows.length}</span>
-      </div>
-      <div class="results-body">
-        ${renderRows(ownerSections)}
-      </div>
-    </div>
-    <button class="copy-btn" onclick="copyFormatted('nonlabs', this)">Copy Non-LABS PG Numbers</button>`;
-
-  // LABS (Tenant) card
-  html += `
-    <div class="results" style="margin-top: 0.5rem;">
-      <div class="results-header">
-        <h2>LABS (Tenant Property)</h2>
-        <span class="results-count labs">${currentTenantRows.length}</span>
-      </div>
-      <div class="results-body">
-        ${renderRows(tenantSections)}
-      </div>
-    </div>
-    <button class="copy-btn labs-btn" onclick="copyFormatted('labs', this)">Copy LABS PG Numbers</button>`;
-
-  // Copy all button
-  html += `
-    <button class="copy-btn" style="background: var(--green); margin-top: 0.25rem;" onclick="copyFormatted('all', this)">Copy All PG Numbers (${currentOwnerRows.length + currentTenantRows.length})</button>`;
-
-  // Reminder note
-  html += `
+    <button class="copy-btn" onclick="copyGroups(this)">Copy Property Groups</button>
     <div class="note">
-      <strong>Remember:</strong> If a GR Waiver applies, also add PG <strong>275</strong> (Non-LABS / Owner) or <strong>274</strong> (LABS / Tenant). If Cosigner Alternative Fee applies (LABS / Tenant), also add PG <strong>253</strong>.
+      <strong>Only if applicable:</strong> GR Waiver → also add PG <strong>274</strong> (GR Waiver - Tenants). Cosigner Alternative Fee → also add PG <strong>253</strong>.
     </div>`;
-
-  wrapper.innerHTML = html;
 }
 
-function copyFormatted(which, btn) {
-  let text = '';
-  if (which === 'nonlabs') {
-    text = formatSection('Non-LABS PGs', currentOwnerRows);
-  } else if (which === 'labs') {
-    text = formatSection('LABS PGs', currentTenantRows);
-  } else {
-    text = formatSection('Non-LABS PGs', currentOwnerRows) + '\n\n' + formatSection('LABS PGs', currentTenantRows);
-  }
-  const originalText = btn.textContent;
-  navigator.clipboard.writeText(text).then(() => {
+function copyGroups(btn) {
+  const original = btn.textContent;
+  navigator.clipboard.writeText(currentRows.map(r => r.name).join('\n')).then(() => {
     btn.textContent = 'Copied!';
-    setTimeout(() => { btn.textContent = originalText; }, 1500);
+    setTimeout(() => { btn.textContent = original; }, 1500);
   });
 }
 
-function renderRows(sections) {
-  let html = '';
-  sections.forEach(sec => {
-    html += `<div class="section-label">${sec.label}</div>`;
-    sec.rows.forEach(row => {
-      const tagClass = row.tag === 'required' ? 'tag-required' : row.tag === 'state' ? 'tag-state' : 'tag-conditional';
-      const tagLabel = row.tag === 'required' ? 'Required' : row.tag === 'state' ? 'State' : 'Selection';
-      html += `<div class="pg-row">
-        <span class="pg-num">${row.n}</span>
-        <span class="pg-name">${row.name}</span>
-        <span class="pg-tag ${tagClass}">${tagLabel}</span>
-      </div>`;
-    });
-  });
-  return html;
-}
-
-function copyZillow(btn) {
-  const text = currentZillowRows.map(r => r.name).join('\n');
-  const originalText = btn.textContent;
-  navigator.clipboard.writeText(text).then(() => {
-    btn.textContent = 'Copied!';
-    setTimeout(() => { btn.textContent = originalText; }, 1500);
-  });
-}
-
-productEl.addEventListener('change', () => {
-  stateEl.value = '';
-  populateStates();
-  updateVisibility();
-  compute();
-});
-
-stateEl.addEventListener('change', () => {
-  updateVisibility();
-  compute();
-});
-
-paymentEl.addEventListener('change', compute);
-
-// Init
-populateStates();
-updateVisibility();
+[productEl, stateEl, paymentEl].forEach(el => el.addEventListener('change', render));
+render();
 </script>
 
 </body>
